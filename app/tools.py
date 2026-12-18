@@ -109,6 +109,9 @@ def query_attendance(sql: str) -> str:
     """
     conn = sqlite3.connect("attendance.db")
     cur = conn.cursor()
+    if not sql.strip().lower().startswith("select"):
+        conn.close()
+        return "只允许 SELECT 查询"
     try:
         cur.execute(sql)
         results = cur.fetchall()

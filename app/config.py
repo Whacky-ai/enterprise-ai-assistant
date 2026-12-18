@@ -16,5 +16,13 @@ MYSQL_PASSWORD = os.getenv("MYSQL_PASSWORD", "")
 MYSQL_DB = os.getenv("MYSQL_DB", "assistant_db")
 REDIS_HOST = os.getenv("REDIS_HOST", "127.0.0.1")
 REDIS_PORT = int(os.getenv("REDIS_PORT", "6379"))
-JWT_SECRET_KEY = os.getenv("JWT_SECRET_KEY", "sndadoijbjpasdjsdpsaodpsajcfysojupopcjuacndcasdncasoincuaouancoaucgksadfty932423789hfhsifh023")
+
+# 登录账号:不写死在代码里,统一从 .env 读(公网部署务必改成强密码)
+ADMIN_USERNAME = os.getenv("ADMIN_USERNAME", "admin")
+ADMIN_PASSWORD = os.getenv("ADMIN_PASSWORD", "admin123")
+
+# JWT 签名密钥:必须由 .env 提供,代码里不再留硬编码兜底
+JWT_SECRET_KEY = os.getenv("JWT_SECRET_KEY", "")
+if not JWT_SECRET_KEY:
+    raise RuntimeError("缺少 JWT_SECRET_KEY:请在 .env 中配置(可用 openssl rand -hex 32 生成)")
 JWT_EXPIRE_MINUTES = int(os.getenv("JWT_EXPIRE_MINUTES", "120"))
